@@ -1,0 +1,42 @@
+{
+  "name": "mongo-studio",
+  "version": "0.1.0",
+  "description": "Mongo Studio - a cross-platform MongoDB desktop client (browse, query, aggregate, index, shell, monitor)",
+  "main": "./out/main/index.js",
+  "author": "AscendKing",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "build:win": "npm run build && electron-builder --win --x64",
+    "build:mac": "npm run build && electron-builder --mac --x64 --arm64",
+    "dist:all": "npm run build && electron-builder --win --x64 && electron-builder --mac --x64 --arm64"
+  },
+  "dependencies": {
+    "bson": "^6.10.1",
+    "echarts": "^5.5.1",
+    "json5": "^2.2.3",
+    "mongodb": "^6.12.0",
+    "ssh2": "^1.15.0"
+  },
+  "devDependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "@esbuild/darwin-x64": "^0.21.5",
+    "@rollup/rollup-darwin-x64": "^4.70.2",
+    "@types/json5": "^0.0.29",
+    "@types/ssh2": "^1.15.1",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "dmg-license": "^1.0.11",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "element-plus": "^2.9.1",
+    "pinia": "^2.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  }
+}

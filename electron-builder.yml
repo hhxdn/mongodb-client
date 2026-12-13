@@ -1,0 +1,34 @@
+npmRebuild: false
+appId: com.ascendking.mongostudio
+productName: Mongo Studio
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Mongo-Studio-${version}-win-${arch}.${ext}
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Mongo Studio
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  category: public.app-category.developer-tools
+  artifactName: Mongo-Studio-${version}-mac-${arch}.${ext}
+  identity: null
+dmg:
+  title: Mongo Studio

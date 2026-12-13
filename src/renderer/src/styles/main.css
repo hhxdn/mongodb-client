@@ -1,0 +1,208 @@
+/* ------------------------------------------------------------
+ * 全局样式：深色「数据库工作台」基调，MongoDB 绿色作为强调色
+ * 参考 Compass / Navicat 的信息层级：侧边栏树 + 顶部标签 + 工具条
+ * ---------------------------------------------------------- */
+:root {
+  --ms-bg: #0e1116;
+  --ms-bg-elevated: #151a22;
+  --ms-bg-sidebar: #0a0d12;
+  --ms-bg-input: #10151c;
+  --ms-border: #222834;
+  --ms-border-soft: #1a1f28;
+  --ms-text: #e6e9ef;
+  --ms-text-dim: #98a2b3;
+  --ms-text-faint: #6b7484;
+  --ms-accent: #13aa52;
+  --ms-accent-soft: rgba(19, 170, 82, 0.14);
+  --ms-green: #3ddc97;
+  --ms-blue: #5b9dff;
+  --ms-amber: #f5a623;
+  --ms-purple: #a78bfa;
+  --ms-red: #e5484d;
+  --ms-mono: 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+html.light {
+  --ms-bg: #f5f6f8;
+  --ms-bg-elevated: #ffffff;
+  --ms-bg-sidebar: #eef0f4;
+  --ms-bg-input: #ffffff;
+  --ms-border: #dfe3ea;
+  --ms-border-soft: #e8ebf1;
+  --ms-text: #1d2433;
+  --ms-text-dim: #5a6474;
+  --ms-text-faint: #8b94a3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ms-bg);
+  color: var(--ms-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* macOS 隐藏式标题栏：给红绿灯留白，并允许拖动窗口 */
+body.platform-darwin .sidebar-brand {
+  padding-top: 34px;
+  -webkit-app-region: drag;
+}
+
+body.platform-darwin .titlebar {
+  -webkit-app-region: drag;
+}
+
+body.platform-darwin .titlebar .tabs,
+body.platform-darwin .titlebar button,
+body.platform-darwin .titlebar .el-button {
+  -webkit-app-region: no-drag;
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3340;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4453;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Element Plus 深色微调，让表格与背景融合 */
+html.dark {
+  --el-bg-color: var(--ms-bg-elevated);
+  --el-bg-color-overlay: #1b2029;
+  --el-border-color: var(--ms-border);
+  --el-border-color-light: var(--ms-border-soft);
+  --el-fill-color-blank: var(--ms-bg-elevated);
+  --el-text-color-primary: var(--ms-text);
+  --el-text-color-regular: #c3c9d4;
+  --el-text-color-secondary: var(--ms-text-dim);
+}
+
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: var(--ms-bg-elevated);
+  --el-table-border-color: var(--ms-border-soft);
+  --el-table-row-hover-bg-color: rgba(19, 170, 82, 0.08);
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  color: var(--ms-text-dim);
+}
+
+/* 表格单元格单行省略：长 JSON 不把行高撑开，悬浮用 tooltip 看全文 */
+.el-table .cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 20px;
+}
+
+.mono {
+  font-family: var(--ms-mono);
+  font-size: 12px;
+}
+
+.text-dim {
+  color: var(--ms-text-dim);
+}
+
+.text-faint {
+  color: var(--ms-text-faint);
+}
+
+/* 编辑器输入框：查询栏 / 聚合 / 控制台统一风格 */
+.code-input :deep(.el-textarea__inner) {
+  font-family: var(--ms-mono);
+  background: var(--ms-bg-input);
+  border-radius: 8px;
+  line-height: 1.65;
+  color: var(--ms-text);
+}
+
+/* 类型徽标：Schema 与表格共用 */
+.type-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  height: 18px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: var(--ms-mono);
+  line-height: 18px;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.type-string { color: #6ee7b7; background: rgba(110, 231, 183, 0.12); }
+.type-int { color: #93c5fd; background: rgba(147, 197, 253, 0.12); }
+.type-double { color: #67e8f9; background: rgba(103, 232, 249, 0.12); }
+.type-long, .type-decimal { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+.type-object { color: #c4b5fd; background: rgba(196, 181, 253, 0.12); }
+.type-array { color: #f9a8d4; background: rgba(249, 168, 212, 0.12); }
+.type-objectid { color: #fca5a5; background: rgba(252, 165, 165, 0.12); }
+.type-date, .type-timestamp { color: #a5b4fc; background: rgba(165, 180, 252, 0.12); }
+.type-boolean { color: #fcd34d; background: rgba(252, 211, 77, 0.12); }
+.type-null, .type-undefined { color: var(--ms-text-faint); background: rgba(148, 163, 184, 0.12); }
+.type-binary, .type-regex { color: #fdba74; background: rgba(253, 186, 116, 0.12); }
+
+/* 面板卡片 */
+.ms-card {
+  background: var(--ms-bg-elevated);
+  border: 1px solid var(--ms-border);
+  border-radius: 10px;
+}
+
+.ms-panel-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ms-text-faint);
+}
+
+/* 工具条统计文字 */
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ms-text-dim);
+  font-size: 11.5px;
+}
+
+/* 空状态 */
+.empty-state {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--ms-text-faint);
+  text-align: center;
+  padding: 40px;
+}
