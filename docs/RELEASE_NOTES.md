@@ -1,14 +1,25 @@
 ## Mongo Studio 0.1.0
 
-跨平台 MongoDB 桌面客户端首个版本：Electron 33 + Vue 3 + TypeScript，官方 `mongodb` 驱动，**无原生模块**，同源代码产出 Windows 与 macOS（Intel / Apple Silicon）安装包。
+跨平台 MongoDB 桌面客户端首个版本：Electron 33 + Vue 3 + TypeScript，官方 `mongodb` 驱动，**无原生模块**，同源代码产出 Windows 与 macOS（Intel / Apple Silicon）。
 
 ### 下载
 
+GitHub 提供标准安装包：
+
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| macOS Apple Silicon | `Mongo-Studio-0.1.0-mac-arm64.dmg` | M1/M2/M3/M4 |
-| macOS Intel | `Mongo-Studio-0.1.0-mac-x64.dmg` | x86_64 |
+| macOS Apple Silicon | `Mongo-Studio-0.1.0-mac-arm64.dmg` | M1/M2/M3/M4，拖入 Applications |
+| macOS Intel | `Mongo-Studio-0.1.0-mac-x64.dmg` | x86_64，拖入 Applications |
 | Windows x64 | `Mongo-Studio-0.1.0-win-x64.exe` | NSIS，可选安装目录 |
+
+Gitee 附件单文件上限 100 MB，两个 dmg 分别为 115 / 119 MB，无法直接上传，因此 mac 端改挂 `.app.tar.xz`（78 / 85 MB）。解压后把 `Mongo Studio.app` 拖进“应用程序”即可：
+
+```bash
+tar -xJf Mongo-Studio-0.1.0-mac-arm64.app.tar.xz
+mv "Mongo Studio.app" /Applications/
+```
+
+Windows 安装包在 Gitee 与 GitHub 上是同一个文件，可直接下载。
 
 macOS 安装包未做代码签名与公证。首次打开若被拦截，在“系统设置 → 隐私与安全性”里选择“仍要打开”，或执行 `xattr -dr com.apple.quarantine "/Applications/Mongo Studio.app"`。
 
@@ -29,16 +40,18 @@ macOS 安装包未做代码签名与公证。首次打开若被拦截，在“�
 ### 校验值（SHA-256）
 
 ```
-8245bed89e8a9986abbaf1beaaa63a7ce732e59ae4a755d43a2a0fd80b1b65d7  Mongo-Studio-0.1.0-mac-arm64.dmg
-6d76219b4b5f2dba13b16c1279e22c3789ac53647c496f1f8ccbb7e131f63c8f  Mongo-Studio-0.1.0-mac-x64.dmg
+f0402ff2e8adee04fdfed1b5b978bdeaccb7fb61c51dc99192fd0e201abe9e89  Mongo-Studio-0.1.0-mac-arm64.dmg
+28ba5ae099d609c604df0dae8ec360aeea270aa4cb494dd00a8a3e1ec20267b8  Mongo-Studio-0.1.0-mac-x64.dmg
 5a4aa147ea0ecde08b929f2a4f6b4ba6670ac5117363d3f29617d5f07608f5e3  Mongo-Studio-0.1.0-win-x64.exe
+6441fe4c79f373e3db0d133415ca71564b3472c4cbd1b98e5205875d2d286880  Mongo-Studio-0.1.0-mac-arm64.app.tar.xz
+4115f61faef2198fe1d17bb9cfd3a34556377603865bee9772b6716f26cd4481  Mongo-Studio-0.1.0-mac-x64.app.tar.xz
 ```
 
 ### 验证
 
 - 真实 mongod 7.0.14 冒烟测试 19/19 通过（连接、库表、增删改查、聚合、索引、Schema、统计、监控、Shell）
 - 打包后的 `.app` 本体复跑同一套冒烟，19/19 通过
-- 六个功能页截图核对布局
+- 六个功能页截图核对布局；dmg 已挂载校验，Windows 包为合法 NSIS 可执行文件
 
 ### 已知边界
 

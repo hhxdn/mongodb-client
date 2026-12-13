@@ -77,6 +77,8 @@ npm run dist:all     # 两个平台一起出
 - macOS 产物：`dist/Mongo-Studio-0.1.0-mac-x64.dmg`、`dist/Mongo-Studio-0.1.0-mac-arm64.dmg`（未签名，内部分发需在“隐私与安全性”里放行）。
 - Windows 产物：`dist/Mongo-Studio-0.1.0-win-x64.exe`（NSIS，可选安装目录、桌面与开始菜单快捷方式）。
 
+已发布的安装包见 [GitHub Releases](https://github.com/hhxdn/mongodb-client/releases) 与 [Gitee Releases](https://gitee.com/hhxdn/mongodb-client/releases)。Gitee 单附件上限 100 MB，mac 端以 `.app.tar.xz` 形式提供（解压后拖入“应用程序”）。
+
 ## 自测
 
 ```bash
