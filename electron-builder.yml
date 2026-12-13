@@ -9,6 +9,7 @@ files:
   - package.json
 asar: true
 win:
+  icon: build/icon.png
   target:
     - target: nsis
       arch:
@@ -22,6 +23,7 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: Mongo Studio
 mac:
+  icon: build/icon.png
   target:
     - target: dmg
       arch:
